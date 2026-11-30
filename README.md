@@ -1,2 +1,2 @@
-# Spec-Portfolio
-A portfolio for my friend Speculare! :0
+# Speculare-Portfolio
+A portfolio for my developer friend Speculare! :0
