@@ -1,0 +1,240 @@
+/*
+ * Provisional visual style. Everything is driven by the tokens below so the
+ * look can change in one place once Speculare shares preferences.
+ */
+:root {
+  --bg: #f1f3f7;
+  --ink: #161b2b;
+  --muted: #565e74;
+  --panel: #1d2336;
+  --panel-line: #3a4a78;
+  --grid-line: #5b74d9;
+  --accent: #3d5afe;
+  --accent-ink: #ffffff;
+  --accent-soft: #dde3ff;
+  --rule: #cfd5e2;
+  --pending-bg: #fff7dc;
+  --pending-line: #b68a00;
+  --pending-ink: #5a4500;
+
+  --font: "Avenir Next", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --gutter: 16px;
+  --max: 68rem;
+  --radius: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; max-width: 62ch; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius);
+  z-index: 20;
+}
+.skip-link:focus { top: 0.5rem; }
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 0.6rem var(--gutter);
+  background: var(--panel);
+  color: #eef1fb;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.site-header nav ul { display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; }
+.site-header nav a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  text-decoration: none;
+  color: #c9d1ee;
+}
+.site-header nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.3em; }
+.site-header :focus-visible { outline-color: #9fb0ff; }
+
+/* Hero: the one memorable element is the perspective grid floor */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel);
+  color: #f3f5fc;
+  padding: clamp(3.5rem, 11vw, 8rem) 0 clamp(7rem, 18vw, 12rem);
+  isolation: isolate;
+}
+.hero-grid {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 60%;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid-line) 2px, transparent 2px),
+    linear-gradient(90deg, var(--grid-line) 2px, transparent 2px);
+  background-size: 72px 72px;
+  transform: perspective(380px) rotateX(48deg);
+  transform-origin: center bottom;
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+}
+.hero-inner { position: relative; }
+.hero h1 {
+  font-size: clamp(3rem, 12vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.hero-role {
+  margin-top: 0.75rem;
+  font-size: clamp(1.2rem, 3.2vw, 1.6rem);
+  color: #c9d1ee;
+}
+.hero .pending { margin-top: 1.25rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.3rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+.button.primary { background: var(--accent); color: var(--accent-ink); }
+.button.primary:hover { background: #2f49d6; }
+.button.secondary { border-color: #8e9ccf; color: #f3f5fc; }
+.button.secondary:hover { background: rgba(255, 255, 255, 0.1); }
+.hero :focus-visible { outline-color: #fff; }
+
+/* Sections */
+.section { padding-block: clamp(3rem, 8vw, 5.5rem); }
+.section + .section { border-top: 1px solid var(--rule); }
+.section h2 {
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  margin-bottom: 1.5rem;
+}
+
+/* Pending placeholders (bio, tagline, Discord) */
+.pending {
+  position: relative;
+  max-width: 46rem;
+  margin-top: 0;
+  padding: 1.25rem 1rem 0.9rem;
+  border: 2px dashed var(--pending-line);
+  border-radius: var(--radius);
+  background: var(--pending-bg);
+  color: var(--pending-ink);
+}
+.pending::before {
+  content: attr(data-pending);
+  position: absolute;
+  top: -0.8rem;
+  left: 0.8rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--pending-line);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Work */
+.empty-state {
+  max-width: none;
+  padding: clamp(2rem, 6vw, 3.5rem) 1.25rem;
+  border: 2px dashed var(--rule);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 1.2rem;
+  text-align: center;
+}
+.work-list {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+.work-list:has(.empty-state) { display: block; }
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+a.card:hover { border-color: var(--accent); }
+a.card:hover h3 { text-decoration: underline; text-underline-offset: 0.2em; }
+.card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--accent-soft); }
+.card-body { display: grid; gap: 0.5rem; padding: 1.1rem 1.1rem 1.3rem; }
+.card h3 { font-size: 1.3rem; }
+.card .role { color: var(--accent); font-weight: 600; }
+.card .tools { color: var(--muted); font-size: 0.95rem; }
+
+/* Skills */
+.skills {
+  display: grid;
+  gap: 1.5rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.skills h3 { font-size: 1.2rem; margin-bottom: 0.35rem; }
+.skills p { color: var(--muted); }
+
+/* Contact */
+.contact-line { margin-bottom: 1.25rem; }
+.contact-handle { font-weight: 700; }
+
+/* Footer */
+.site-footer { padding-block: 2rem 3rem; color: var(--muted); border-top: 1px solid var(--rule); }
+
+@media (min-width: 40rem) {
+  :root { --gutter: 32px; }
+  .site-header { padding-inline: var(--gutter); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
