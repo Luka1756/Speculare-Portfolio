@@ -5,30 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Speculare | Freelance game developer</title>
   <meta name="description" content="Portfolio of Speculare, a freelance game developer working in Blender, environment design, graphic design, UI and scripting.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#14191b">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to selected work</a>
 
   <header class="site-header">
-    <a class="brand" href="#top">Speculare</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#freelance">Freelance</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">Speculare</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#freelance">Freelance</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-inner wrap">
-        <h1 id="hero-title">Speculare</h1>
-        <p class="hero-role">Freelance game developer</p>
+        <div class="identity">
+          <img class="portrait" src="assets/speculare-profile.jpg" width="160" height="160"
+               alt="Speculare's profile picture: a glowing white swirl-shaped emblem on a dark teal background.">
+          <div class="identity-text">
+            <h1 id="hero-title">Speculare</h1>
+            <p class="hero-role">Freelance game developer</p>
+          </div>
+        </div>
         <p class="pending" data-pending="Tagline pending">Tagline to come from Speculare.</p>
         <div class="actions">
           <a class="button primary" href="#work">View work</a>
@@ -37,59 +46,66 @@
       </div>
     </section>
 
-    <section id="work" class="section wrap" aria-labelledby="work-title">
-      <h2 id="work-title">Selected work</h2>
-      <div id="work-list" class="work-list">
-        <p class="empty-state" id="work-empty">Projects coming soon.</p>
+    <section id="work" class="section" aria-labelledby="work-title">
+      <div class="wrap section-grid">
+        <h2 id="work-title">Selected work</h2>
+        <div class="section-body">
+          <div id="work-list" class="work-list">
+            <p class="empty-state" id="work-empty">Projects coming soon.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="skills" class="section wrap" aria-labelledby="skills-title">
-      <h2 id="skills-title">Skills</h2>
-      <ul class="skills">
-        <li>
-          <h3>Blender</h3>
-          <p>Modeling and asset creation for games.</p>
-        </li>
-        <li>
-          <h3>Environment design</h3>
-          <p>Building the spaces players move through.</p>
-        </li>
-        <li>
-          <h3>Graphic design</h3>
-          <p>Visual assets and layout work for game projects.</p>
-        </li>
-        <li>
-          <h3>UI</h3>
-          <p>Interfaces and menus that players can read and use.</p>
-        </li>
-        <li>
-          <h3>Scripting</h3>
-          <p>Gameplay and tooling code that ties the pieces together.</p>
-        </li>
-      </ul>
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="wrap section-grid">
+        <h2 id="skills-title">Skills</h2>
+        <div class="section-body">
+          <ul class="skills">
+            <li>Blender</li>
+            <li>Environment design</li>
+            <li>Graphic design</li>
+            <li>UI</li>
+            <li>Scripting</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section id="about" class="section wrap" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <p class="pending" data-pending="Bio pending">Bio to come from Speculare.</p>
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="wrap section-grid">
+        <h2 id="about-title">About</h2>
+        <div class="section-body">
+          <p class="pending" data-pending="Bio pending">Bio to come from Speculare.</p>
+        </div>
+      </div>
     </section>
 
-    <section id="freelance" class="section wrap" aria-labelledby="freelance-title">
-      <h2 id="freelance-title">Freelance availability</h2>
-      <p>Speculare works on freelance contracts only. Full-time and part-time roles are not available.</p>
+    <section id="freelance" class="section" aria-labelledby="freelance-title">
+      <div class="wrap section-grid">
+        <h2 id="freelance-title">Freelance availability</h2>
+        <div class="section-body">
+          <p class="lead">Speculare works on freelance contracts only. <span class="nowrap">Full-time</span> and <span class="nowrap">part-time</span> roles are not available.</p>
+        </div>
+      </div>
     </section>
 
-    <section id="contact" class="section wrap" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <div id="contact-body">
-        <p class="pending" data-pending="Discord pending">Discord is the planned way to get in touch. The link will be added here once Speculare confirms what to share publicly.</p>
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="wrap section-grid">
+        <h2 id="contact-title">Contact</h2>
+        <div class="section-body">
+          <div id="contact-body">
+            <p class="pending" data-pending="Discord pending">Discord is the planned way to get in touch. The link will be added here once Speculare confirms what to share publicly.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer wrap">
-    <p>&copy; <span id="year"></span> Speculare</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="year"></span> Speculare</p>
+    </div>
   </footer>
 
   <script src="content.js"></script>
