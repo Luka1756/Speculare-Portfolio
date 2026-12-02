@@ -25,7 +25,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+/* Top padding clears the sticky header; bottom padding keeps a keyboard-focused
+   item (and its focus ring) from sitting flush against the viewport edge. */
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; scroll-padding-bottom: 3rem; }
 
 body {
   margin: 0;
@@ -64,6 +66,8 @@ a { color: inherit; }
   z-index: 20;
 }
 .skip-link:focus { top: 0.5rem; }
+/* The skip link sits over the dark header, so use a light ring (15:1) instead of the blue accent (3:1). */
+.skip-link:focus-visible { outline-color: #fff; }
 
 /* Header */
 .site-header {
